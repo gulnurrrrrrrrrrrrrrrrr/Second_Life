@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd342e0021ae26b48b9ce517127271b5, type: 3}
+  m_Name: Match3TileSet
+  m_EditorClassIdentifier: Assembly-CSharp::SecondLife.Levels.Match3.Match3TileSet
+  Tile_Nail: {fileID: 21300000, guid: 90d9f9483cfaf2549b5d3185eb66b91b, type: 3}
+  Tile_Bolt: {fileID: 21300000, guid: 3c1039408cc6b1744a831de45c0b3cd0, type: 3}
+  Tile_WoodPlank: {fileID: 21300000, guid: adb0c84058848c34992604d651717de0, type: 3}
+  Tile_FabricPatch: {fileID: 21300000, guid: 564f371de7f09284998f714e1748dfdb, type: 3}
+  Tile_PaintCan: {fileID: 21300000, guid: d0ea7e267daf60e4a99ca32961ead7b9, type: 3}
+  Tile_GlassShard: {fileID: 21300000, guid: 478bf51f1b5cdca43bdfbf65f55bd79f, type: 3}
+  LineClear_Row: {fileID: 21300000, guid: 3f9c4d471f5e46b4d882131b89a507a6, type: 3}
+  LineClear_Column: {fileID: 21300000, guid: 450c61183df128e4181bb04e39376871, type: 3}
+  Cell_Light: {fileID: 21300000, guid: 040f617bab461834f9314ea4c899a289, type: 3}
+  Cell_Dark: {fileID: 21300000, guid: 105b38e6d90cf894b8e3570c2bf36bfe, type: 3}
+  Tile_Selected: {fileID: 21300000, guid: a3ad158f9be563442955e8292a37ebb8, type: 3}
