@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99bd3019b2cf0ca44abb97dce023bb57, type: 3}
+  m_Name: Bathroom
+  m_EditorClassIdentifier: Assembly-CSharp::SecondLife.Rooms.RoomData
+  roomId: 2
+  displayName: Bathroom
+  sceneName: Bathroom
+  background: {fileID: 21300000, guid: 734b64a37d82428439b6f1a0130e2768, type: 3}
+  objects:
+  - objectName: Bathtub
+    brokenSprite: {fileID: 21300000, guid: 3680a6cbc77a9a34a85c6c297c57758f, type: 3}
+    restoredSprite: {fileID: 21300000, guid: d62b1d76a0612eb4494ce2cce348c501, type: 3}
+    position: {x: 435, y: -151}
+    size: {x: 460, y: 288}
+    levelData: {fileID: 11400000, guid: 77bddf5600bb2e040a9659c4784e6558, type: 2}
+    levelSceneName: Level_Match3
+  - objectName: Sink & Mirror
+    brokenSprite: {fileID: 21300000, guid: 7e1604c78f2bf3e42a759122d753f419, type: 3}
+    restoredSprite: {fileID: 21300000, guid: 2ba4402f3a7b80842b5cfc0878761c1a, type: 3}
+    position: {x: -223, y: 22}
+    size: {x: 278, y: 368}
+    levelData: {fileID: 11400000, guid: c086383afa3a7354ab5367c1582b4b29, type: 2}
+    levelSceneName: Level_Match3
+  - objectName: Toilet
+    brokenSprite: {fileID: 21300000, guid: 9547b570f3303b24ba87e3af07b1dfa0, type: 3}
+    restoredSprite: {fileID: 21300000, guid: d23c324e7fd31a249a38417dd1795647, type: 3}
+    position: {x: -660, y: -99}
+    size: {x: 254, y: 274}
+    levelData: {fileID: 11400000, guid: 3ffa6b58eb08d4d48931369c0c95b2d2, type: 2}
+    levelSceneName: Level_Match3
+  - objectName: Washing Machine
+    brokenSprite: {fileID: 21300000, guid: d605c84755aef704c981b8b7d7b1677e, type: 3}
+    restoredSprite: {fileID: 21300000, guid: 0b97e8cd83d1b744b8650c8fa34fb775, type: 3}
+    position: {x: 138, y: 34}
+    size: {x: 266, y: 288}
+    levelData: {fileID: 11400000, guid: 177ec1342e211514c95205fefd4d6720, type: 2}
+    levelSceneName: Level_Match3
+  decor: []

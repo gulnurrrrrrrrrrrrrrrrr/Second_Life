@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Life</title>
+<link rel="icon" href="icon.png">
+<style>
+* { box-sizing: border-box }
+body { margin:0; background:#f4f3f8; color:#29262f; font:16px/1.55 system-ui,sans-serif }
+main { background:white; max-width:780px; padding:clamp(18px,5vw,44px); margin:auto; min-height:100vh }
+nav,header,section { display:flex; align-items:center; gap:16px }
+nav { justify-content:space-between; margin-bottom:28px; color:#575460; font-size:14px }
+select,#download { color:#116858; background:#e4f4ee; border:none; padding:10px 15px; border-radius:24px; font:inherit; cursor:pointer }
+header img { width:22%; max-width:120px; border-radius:23%; box-shadow:0 2px 7px #37214024 }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(20px,4vw,32px); line-height:1.15; margin-bottom:9px }
+small { color:#615f67 }
+#download { display:block; text-align:center; text-decoration:none; width:100%; background:#136e5a; color:white; margin:26px 0; font-weight:600 }
+section { overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:12px; gap:12px }
+section img { width:82%; border-radius:14px; scroll-snap-align:start }
+h2 { margin:18px 0 10px; font-size:21px }
+p { color:#4f4c57; margin-bottom:14px; white-space:pre-line }
+#short { color:#29262f; font-weight:500 }
+</style>
+<main>
+<nav><span id="category"></span><select aria-label="Language" id="language"><option value="ru">Русский</option><option value="kk">Қазақша</option><option value="en">English</option></select></nav>
+<header><img src="icon.png" alt=""><div><h1 id="name"></h1><small style="color:#116858;font-weight:600">ReBuild Studio</small></div></header>
+<button id="download"></button>
+<section id="gallery" tabindex="0"><img src="LivingRoom.png"><img src="Kitchen.png"><img src="Bathroom.png"><img src="Bedroom.png"></section>
+<h2 id="about"></h2><p id="short"></p><p id="description"></p>
+</main>
+<script>
+const listing = {
+  ru: {
+    name: 'Second Life — Уютный дом', category: 'Игры / Головоломки',
+    download: 'Скачать', about: 'Об игре',
+    short: 'Решай головоломки и верни уют четырём комнатам старого дома.',
+    description: `Начни с потёртого дивана в гостиной. Собирай материалы по три в ряд, и после победы диван снова станет как новый. Впереди ещё пятнадцать предметов, которым нужна твоя помощь.
+
+На кухне уложи все фигурки без зазоров. В ванной соедини пары кранов так, чтобы трубы прошли через каждую клетку. В спальне расшифруй числа по краям поля и вышей узор на одеяле.
+
+Следи за временем и открывай подсказки, когда застрянешь. Закончи ремонт во всех комнатах и встреть первого жильца!`,
+    rooms: ['Гостиная','Кухня','Ванная','Спальня']
+  },
+  kk: {
+    name: 'Second Life — Жайлы үй', category: 'Ойындар / Басқатырғыштар',
+    download: 'Жүктеп алу', about: 'Ойын туралы',
+    short: 'Басқатырғыштарды шешіп, ескі үйдің төрт бөлмесін қайта жайлы ет.',
+    description: `Қонақ бөлмедегі тозған диваннан баста. Бірдей заттарды үштен қатарға тізіп, жөндеуге қажет материалдарды жина. Жеңіске жеткенде диван жаңарады. Сені әлі он бес зат күтіп тұр.
+
+Асүйде пішіндерді бос орын қалдырмай орналастыр. Жуынатын бөлмеде құбырларды әр тордан өткізіп, жұп шүмектерді қос. Жатын бөлмеде тордың шетіндегі сандарға қарап, көрпеге өрнек тік.
+
+Уақытты қадағала. Қиналсаң, кеңесті аш. Барлық бөлмені жөндеп, үйдің алғашқы тұрғынын қарсы ал!`,
+    rooms: ['Қонақ бөлме','Асүй','Жуынатын бөлме','Жатын бөлме']
+  },
+  en: {
+    name: 'Second Life — Cozy Home', category: 'Games / Puzzle',
+    download: 'Download', about: 'About this game',
+    short: 'Solve puzzles and bring warmth back to four rooms in an old house.',
+    description: `Start with a worn sofa in the living room. Match three pieces at a time to gather supplies and watch the sofa spring back to life. Fifteen more repairs await.
+
+Fit every tile into place in the kitchen. In the bathroom, connect matching taps with pipes that cover every square. In the bedroom, read the numbers along the edges of the grid to stitch a quilt.
+
+Keep an eye on the clock and open a hint if you get stuck. Finish all four rooms to welcome the first resident home!`,
+    rooms: ['Living room','Kitchen','Bathroom','Bedroom']
+  }
+};
+const language = document.querySelector('#language');
+const gallery = document.querySelector('#gallery');
+function display() {
+  document.documentElement.lang = language.value;
+  const {rooms, ...text} = listing[language.value];
+  document.title = text.name;
+  for (const [id, value] of Object.entries(text)) document.getElementById(id).textContent = value;
+  rooms.forEach((name, i) => gallery.children[i].alt = name);
+}
+language.onchange = display;
+document.querySelector('#download').onclick = () => {
+  const end = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+  gallery.scrollTo({left: end ? 0 : gallery.scrollLeft + gallery.firstElementChild.offsetWidth + 12, behavior:'smooth'});
+};
+display();
+</script>
+</html>

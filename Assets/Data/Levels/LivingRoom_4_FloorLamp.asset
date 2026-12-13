@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 789b1ab3b1fcabb40aa7bd057a9c2a56, type: 3}
+  m_Name: LivingRoom_4_FloorLamp
+  m_EditorClassIdentifier: Assembly-CSharp::SecondLife.Levels.Match3.Match3LevelData
+  game: 0
+  columns: 7
+  rows: 8
+  blockedCells:
+  - {x: 0, y: 0}
+  - {x: 6, y: 0}
+  - {x: 0, y: 7}
+  - {x: 6, y: 7}
+  - {x: 3, y: 4}
+  tileTypes: 000000000100000002000000030000000400000005000000i
+  goals:
+  - type: 1
+    count: 15
+  - type: 3
+    count: 13
+  moveLimit: 14
+  randomSeed: 0
+  LevelBackground: {fileID: 21300000, guid: e6d9d31e9cde5bc4bbd61cffb0119027, type: 3}
+  showObjectProp: 1

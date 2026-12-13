@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99bd3019b2cf0ca44abb97dce023bb57, type: 3}
+  m_Name: Bedroom
+  m_EditorClassIdentifier: Assembly-CSharp::SecondLife.Rooms.RoomData
+  roomId: 3
+  displayName: Bedroom
+  sceneName: Bedroom
+  background: {fileID: 21300000, guid: 9c94d121c7584b948befd2e6685a90a5, type: 3}
+  objects:
+  - objectName: Bed
+    brokenSprite: {fileID: 21300000, guid: fcdb86481bbfc014f8111d8fc348a53e, type: 3}
+    restoredSprite: {fileID: 21300000, guid: 5670ce0788fedf14b8d6e1119e9c070c, type: 3}
+    position: {x: -653, y: -64}
+    size: {x: 405, y: 450}
+    levelData: {fileID: 11400000, guid: 15ce795de8007ca43ae63858e2b67417, type: 2}
+    levelSceneName: Level_Match3
+  - objectName: Wardrobe
+    brokenSprite: {fileID: 21300000, guid: 7a65c385391ceb143b0f93ecbcec1f86, type: 3}
+    restoredSprite: {fileID: 21300000, guid: f3eb4c58e91b55c43bad41f1c8136750, type: 3}
+    position: {x: 84, y: 20}
+    size: {x: 340, y: 462}
+    levelData: {fileID: 11400000, guid: e2a173c9d3db9ff4aab56bc1427b9254, type: 2}
+    levelSceneName: Level_Match3
+  - objectName: Nightstand
+    brokenSprite: {fileID: 21300000, guid: 59db73f5ce245814ba76e5712508c1f7, type: 3}
+    restoredSprite: {fileID: 21300000, guid: b89c1a208cc141942b0f02a8be0ea08b, type: 3}
+    position: {x: -300, y: -114}
+    size: {x: 195, y: 206}
+    levelData: {fileID: 11400000, guid: a063861ed16d0194bb9ecfe41ac375ab, type: 2}
+    levelSceneName: Level_Match3
+  - objectName: Desk
+    brokenSprite: {fileID: 21300000, guid: 06d834947ed59bf4092c8dfc21cd4cb5, type: 3}
+    restoredSprite: {fileID: 21300000, guid: 6324f214a80a6504ba24ea622a6cf317, type: 3}
+    position: {x: 598, y: -52}
+    size: {x: 426, y: 348}
+    levelData: {fileID: 11400000, guid: 97f06d1a0255d634882593d5a7ffb40b, type: 2}
+    levelSceneName: Level_Match3
+  decor: []
