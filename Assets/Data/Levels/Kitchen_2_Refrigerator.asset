@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 789b1ab3b1fcabb40aa7bd057a9c2a56, type: 3}
+  m_Name: Kitchen_2_Refrigerator
+  m_EditorClassIdentifier: Assembly-CSharp::SecondLife.Levels.Match3.Match3LevelData
+  game: 16
+  columns: 7
+  rows: 8
+  blockedCells:
+  - {x: 3, y: 0}
+  - {x: 3, y: 7}
+  - {x: 0, y: 3}
+  - {x: 0, y: 4}
+  - {x: 6, y: 3}
+  - {x: 6, y: 4}
+  tileTypes: 0000000001000000020000000400000005000000i
+  goals:
+  - type: 4
+    count: 11
+  - type: 1
+    count: 9
+  moveLimit: 22
+  randomSeed: 0
+  LevelBackground: {fileID: 21300000, guid: d2a820e48a9e7944b95b3e557f90f8e7, type: 3}
+  showObjectProp: 1
