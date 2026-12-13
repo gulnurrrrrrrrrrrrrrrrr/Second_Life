@@ -11,14 +11,21 @@ namespace SecondLife.Managers
 {
     internal static class AdService
     {
+        public static bool CanWatch => Lives.Current.count == 0 && Available;
+
         public static void Watch(LifePanel owner)
         {
-            var state = Lives.Current;
-            if (state.count >= LifeClock.Maximum || state.nextReward > Lives.Now || !Available) return;
+            if (!CanWatch) return;
 #if UNITY_ANDROID && !UNITY_EDITOR
             Watching = true;
             banner?.Hide();
-            rewarded.Show(_ => Dispatch(Lives.Reward));
+            bool granted = false;
+            rewarded.Show(_ => Dispatch(() =>
+            {
+                if (granted) return;
+                granted = true;
+                Lives.Reward();
+            }));
 #else
             owner.StartCoroutine(PreviewReward(owner));
 #endif
@@ -246,7 +253,10 @@ namespace SecondLife.Managers
                 var ad = TestImage(background.transform, "AdMob1024x768", new Vector2(1280, 960));
                 if (ad == null) yield break;
                 var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                var progress = RestorationStyle.ProgressBar(ad.transform, Vector2.one * .5f, new Vector2(0, -446), 1180);
+                var clock = RestorationStyle.Plate(ad.transform, "Countdown", RestorationStyle.Lavender);
+                RestorationStyle.Place(clock.rectTransform, Vector2.one * .5f, new Vector2(-522, 423), new Vector2(180, 84));
+                var timer = RestorationStyle.Label(clock.transform, "Time left", font, 44, RestorationStyle.Ink);
+                RestorationStyle.Place(timer.rectTransform, Vector2.one * .5f, Vector2.zero, new Vector2(164, 76));
                 var close = RestorationStyle.Plate(ad.transform, "Close", RestorationStyle.Surface);
                 close.raycastTarget = true;
                 RestorationStyle.Place(close.rectTransform, Vector2.one * .5f, new Vector2(510, 423), new Vector2(216, 84));
@@ -257,9 +267,15 @@ namespace SecondLife.Managers
                 var label = RestorationStyle.Label(close.transform, "Label", font, 32, RestorationStyle.Ink);
                 RestorationStyle.Place(label.rectTransform, Vector2.one * .5f, Vector2.zero, new Vector2(200, 75));
                 Words.Apply(label, "Close");
-                for (float elapsed = 0; elapsed < 5; elapsed += Time.unscaledDeltaTime)
+                int shown = 0;
+                for (float remaining = 30f; remaining > 0; remaining -= Time.unscaledDeltaTime)
                 {
-                    RestorationStyle.SetProgress(progress, (int)(elapsed * 100), 500);
+                    int seconds = Mathf.CeilToInt(remaining);
+                    if (seconds != shown)
+                    {
+                        shown = seconds;
+                        timer.text = $"00:{seconds:00}";
+                    }
                     yield return null;
                     if (cancelled || InputHelper.EscapePressed()) yield break;
                 }
