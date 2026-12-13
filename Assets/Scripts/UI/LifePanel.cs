@@ -77,9 +77,28 @@ namespace SecondLife.UI
             button.raycastTarget = true;
             view.watch = button.gameObject.AddComponent<Button>();
             view.watch.targetGraphic = button;
+            RestorationStyle.Button(view.watch, true);
+            button.gameObject.AddComponent<UIClickSound>();
+            var center = Vector2.one * .5f;
+            var play = RestorationStyle.Plate(button.transform, "Play", new Color32(255, 226, 158, 255));
+            RestorationStyle.Place(play.rectTransform, center, new Vector2(-146, 0), new Vector2(62, 60));
+            for (int i = 0; i < 5; i++)
+            {
+                var pixel = new GameObject("Play stripe", typeof(Image)).GetComponent<Image>();
+                pixel.transform.SetParent(play.transform, false);
+                pixel.color = RestorationStyle.Ink;
+                pixel.raycastTarget = false;
+                RestorationStyle.Place(pixel.rectTransform, center, new Vector2(i * 6 - 9, 0), new Vector2(6, 36 - 7 * i));
+            }
             view.watch.onClick.AddListener(() => AdService.Watch(view));
             view.reward = RestorationStyle.Label(button.transform, "Reward", font, 31, RestorationStyle.Ink);
-            RestorationStyle.Place(view.reward.rectTransform, Vector2.one * .5f, Vector2.zero, new Vector2(368, 76));
+            RestorationStyle.Place(view.reward.rectTransform, center, new Vector2(-27, 0), new Vector2(162, 68));
+            var bonus = RestorationStyle.Plate(button.transform, "Bonus", RestorationStyle.Surface);
+            RestorationStyle.Place(bonus.rectTransform, center, new Vector2(120, 0), new Vector2(118, 60));
+            var amount = RestorationStyle.Label(bonus.transform, "Amount", font, 31, RestorationStyle.Ink);
+            RestorationStyle.Place(amount.rectTransform, center, new Vector2(-23, 0), new Vector2(54, 52));
+            amount.text = "+1";
+            RestorationStyle.Artwork(bonus.transform, "Heart", fullHeart, new Vector2(28, 0), new Vector2(39, 33));
             view.Refresh();
         }
 
@@ -108,9 +127,9 @@ namespace SecondLife.UI
             }
             long seconds = System.Math.Max(0, state.nextLife - Lives.Now);
             refill.text = recovering ? $"{seconds / 60:00}:{seconds % 60:00}" : "";
-            bool offer = recovering && state.nextReward <= Lives.Now && AdService.Available;
+            bool offer = AdService.CanWatch;
             watch.gameObject.SetActive(offer);
-            if (offer) Words.Apply(reward, "Watch ad +1");
+            if (offer) Words.Apply(reward, "Watch ad");
         }
     }
 }
